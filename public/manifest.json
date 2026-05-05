@@ -1,0 +1,17 @@
+{
+  "name": "MoodAnchor",
+  "short_name": "MoodAnchor",
+  "description": "心理自助与生活方式重建辅助工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

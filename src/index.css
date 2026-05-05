@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 40 8% 28%;
+    --card: 30 20% 100%;
+    --card-foreground: 40 8% 28%;
+    --popover: 30 20% 100%;
+    --popover-foreground: 40 8% 28%;
+    --primary: 90 14% 55%;
+    --primary-foreground: 30 25% 97%;
+    --secondary: 30 20% 93%;
+    --secondary-foreground: 40 8% 28%;
+    --muted: 30 15% 94%;
+    --muted-foreground: 35 8% 52%;
+    --accent: 30 35% 86%;
+    --accent-foreground: 40 8% 28%;
+    --destructive: 10 45% 65%;
+    --destructive-foreground: 30 25% 97%;
+    --border: 30 15% 90%;
+    --input: 30 15% 90%;
+    --ring: 90 14% 55%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ========== 撕碎特效 ========== */
+@keyframes scissor-slice {
+  0% {
+    transform: translateX(-140%) translateY(-10px) rotate(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%) translateY(10px) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shred-piece-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--dy, 200px)) rotate(var(--rot, 10deg));
+    opacity: 0;
+  }
+}
+
+.scissor-icon {
+  animation: scissor-slice 0.7s ease-in-out forwards;
+}
+
+.shred-piece {
+  animation: shred-piece-fall 1.4s ease-in forwards;
+}
+
+/* ========== 焚烧特效 ========== */
+@keyframes flame-particle {
+  0% {
+    transform: translateY(0) scale(1) translateX(0);
+    opacity: 0.9;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1.3) translateX(var(--drift, 5px));
+  }
+  75% {
+    opacity: 0.6;
+    transform: translateY(-90px) scale(0.6) translateX(calc(var(--drift, 5px) * 2));
+  }
+  100% {
+    transform: translateY(-140px) scale(0.2) translateX(calc(var(--drift, 5px) * 3));
+    opacity: 0;
+  }
+}
+
+@keyframes burn-text {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: brightness(1) contrast(1);
+  }
+  25% {
+    filter: brightness(0.8) sepia(0.3) saturate(1.5);
+  }
+  50% {
+    filter: brightness(0.5) sepia(0.6) saturate(2) hue-rotate(-10deg);
+    box-shadow: 0 -10px 40px rgba(249, 115, 22, 0.3);
+  }
+  75% {
+    filter: brightness(0.2) sepia(0.8) saturate(3) hue-rotate(-20deg);
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-20px);
+    filter: brightness(0) blur(3px);
+  }
+}
+
+@keyframes ash-flicker {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.3; }
+}
+
+.flame-particle {
+  animation: flame-particle var(--duration, 1s) ease-out forwards;
+}
+
+.burn-text-container {
+  animation: burn-text 2.2s ease-out forwards;
+}
+
+/* ========== 吹散特效 ========== */
+@keyframes wind-line-pass {
+  0% {
+    transform: translateX(-100%) skewX(-35deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.25;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(250%) skewX(-35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes char-scatter-fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--tx, 80px), var(--ty, -60px)) rotate(var(--rot, 15deg));
+    opacity: 0;
+  }
+}
+
+@keyframes card-blow-away {
+  0% {
+    transform: translate(0, 0) rotate(0deg) skewX(0deg);
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--tx, 100px), var(--ty, -30px)) rotate(var(--rot, 6deg)) skewX(var(--skew, -6deg));
+    opacity: 0;
+  }
+}
+
+.wind-line {
+  animation: wind-line-pass 0.9s ease-out forwards;
+}
+
+.char-fly {
+  animation: char-scatter-fly 1.4s ease-out forwards;
+}
+
+.card-blow {
+  animation: card-blow-away 1.6s ease-out forwards;
+}
